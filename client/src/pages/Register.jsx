@@ -14,7 +14,7 @@ export default function Register() {
     e.preventDefault();
     try {
       await register(form.name, form.email, form.password);
-      navigate('/login'); // Send to login after registering
+      navigate('/login');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed');
     }
@@ -25,12 +25,12 @@ export default function Register() {
       <h2>Register</h2>
       {error && <p style={{ color: 'red' }}>{error}</p>}
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <input name="name" placeholder="Full Name" value={form.name} onChange={handleChange} required />
-        <input name="email" placeholder="Email" value={form.email} onChange={handleChange} required />
-        <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required />
-        <button type="submit">Register</button>
+        <input name="name" placeholder="Full Name" value={form.name} onChange={handleChange} required style={{ padding: '0.5rem' }} />
+        <input name="email" placeholder="Email" value={form.email} onChange={handleChange} required style={{ padding: '0.5rem' }} />
+        <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required style={{ padding: '0.5rem' }} />
+        <button type="submit" style={{ padding: '0.5rem', cursor: 'pointer' }}>Register</button>
       </form>
-      <p>Already have an account? <Link to="/login">Log in here</Link></p>
+      <p style={{ marginTop: '1rem' }}>Already have an account? <Link to="/login">Log in here</Link></p>
     </div>
   );
 }
