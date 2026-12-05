@@ -14,7 +14,7 @@ export default function Login() {
     e.preventDefault();
     try {
       await login(form.email, form.password);
-      navigate('/reading-list'); // Redirect after successful login
+      navigate('/reading-list');
     } catch (err) {
       setError('Invalid email or password');
     }
@@ -25,11 +25,11 @@ export default function Login() {
       <h2>Login</h2>
       {error && <p style={{ color: 'red' }}>{error}</p>}
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <input name="email" placeholder="Email" value={form.email} onChange={handleChange} required />
-        <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required />
-        <button type="submit">Log In</button>
+        <input name="email" placeholder="Email" value={form.email} onChange={handleChange} required style={{ padding: '0.5rem' }} />
+        <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required style={{ padding: '0.5rem' }} />
+        <button type="submit" style={{ padding: '0.5rem', cursor: 'pointer' }}>Log In</button>
       </form>
-      <p>Don't have an account? <Link to="/register">Register here</Link></p>
+      <p style={{ marginTop: '1rem' }}>Don't have an account? <Link to="/register">Register here</Link></p>
     </div>
   );
 }
