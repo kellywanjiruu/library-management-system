@@ -1,5 +1,5 @@
 import { useState, useContext } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
 export default function LoginPage() {
@@ -7,6 +7,10 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // If they were redirected from a protected page, go back there. Otherwise, go home.
+  const from = location.state?.from?.pathname || '/';
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -14,7 +18,7 @@ export default function LoginPage() {
     e.preventDefault();
     try {
       await login(form.email, form.password);
-      navigate('/'); // Send to home after successful login
+      navigate(from, { replace: true });
     } catch (err) {
       setError('Invalid email or password');
     }
