@@ -12,8 +12,13 @@ export class BooksController {
   constructor(private readonly booksService: BooksService) {}
 
   @Get()
-  findAll(@Query('genreId') genreId?: string, @Query('search') search?: string) {
-    return this.booksService.findAll(genreId, search);
+  findAll(
+    @Query('genreId') genreId?: string, 
+    @Query('search') search?: string,
+    @Query('page') page?: string,
+    @Query('limit') limit?: string
+  ) {
+    return this.booksService.findAll(genreId, search, page, limit);
   }
 
   @Get(':id')
